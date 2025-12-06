@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "tailwindcss";
+@plugin "daisyui";
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #FF0000;
+  --color-secondary: #362920;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: true;
+  --color-primary: #9f62f2;
+  --color-secondary: #362920;
+}
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+* {
+  font-family: "Inter", sans-serif;
+}
+
+.gradient-text {
+  @apply bg-linear-to-r from-[#b00020] to-[#ff5722] bg-clip-text text-transparent;
+}
+
+
+.btn-primary {
+  @apply bg-linear-to-r from-[#b00020] to-[#ff5722] border-0;
+}
+
+/* Active Link */
+.active {
+  @apply text-red-500 font-semibold;
+}
+
+/* Red Glow Shadow */
+.shadow-glow {
+  @apply shadow-[0_0_15px_2px_rgba(255,0,0,0.6)];
+}
+
+/* Glass Effect (Light) */
+.glass-blur {
+  @apply bg-white/30 backdrop-blur-md border border-white/15 shadow-[0_8px_32px_0_rgba(255,0,0,0.15)];
+}
+
+/* Glass Effect (Dark) */
+.glass-blur-dark {
+  @apply bg-[#2a0d0d]/25 border border-white/10 shadow-[0_8px_32px_0_rgba(255,0,0,0.25)];
+}
+
+/* Red Gradient Text */
+.gradient-text {
+  @apply bg-linear-to-r from-[#ff1a1a] to-[#ff4d4d] bg-clip-text text-transparent;
+}
+
+/* Background Gradient (Light Mode) */
+.gradient-bg {
+  background-color: #fef5f5;
+  background-image: radial-gradient(
+      at 20% 10%,
+      rgba(255, 80, 80, 0.30) 0px,
+      transparent 50%
+    ),
+    radial-gradient(
+      at 80% 10%, 
+      rgba(255, 140, 140, 0.30) 0px, 
+      transparent 50%
+    ),
+    radial-gradient(
+      at 20% 80%, 
+      rgba(255, 100, 100, 0.30) 0px, 
+      transparent 50%
+    ),
+    radial-gradient(
+      at 80% 80%, 
+      rgba(255, 60, 60, 0.30) 0px, 
+      transparent 50%
+    );
+}
+
+/* Background Gradient (Dark Mode - Red) */
+.gradient-bg-dark {
+  @apply bg-linear-to-br from-[#330000] via-[#4d0000] to-[#660000];
+}
+
